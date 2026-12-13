@@ -1,14 +1,14 @@
 [package]
 name = "libxfont2"
 version = "2.0.9"
-release = 2
+release = 3
 desc = "X.Org font library v2 (provides xfont2.pc for xorg-server)"
 license = "MIT"
 depends = ["xorgproto", "libxcb", "libx11"]
-build_depends = ["gcc", "make", "binutils", "pkgconf", "fontenc", "fontsproto", "xorgproto", "xtrans", "zlib", "libxcb", "libx11"]
+build_depends = ["gcc", "make", "binutils", "pkgconf", "fontenc", "xorgproto", "xtrans", "zlib", "libxcb", "libx11"]
 
 [source]
-urls = [{ url = "http://127.0.0.1:8931/libXfont2-2.0.9-autogen.tar.gz", sha256 = "e92ee99db52f3de995cc6229ba8add02040022bf06a24980d339df328a72337b" }]
+urls = [{ url = "https://www.x.org/releases/individual/lib/libXfont2-2.0.9.tar.xz", sha256 = "f042a370666815e7b941e9b7019024755bd1c6c2954afbfa515af378251799e2" }]
 patches = []
 
 [build]

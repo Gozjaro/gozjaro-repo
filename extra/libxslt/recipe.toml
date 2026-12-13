@@ -1,11 +1,11 @@
 [package]
 name = "libxslt"
 version = "1.1.42"
-release = 1
+release = 2
 desc = "XML stylesheet transformation library"
 license = "MIT"
 depends = ["libxml2"]
-build_depends = []
+build_depends = ["libxml2"]
 
 [source]
 urls = [

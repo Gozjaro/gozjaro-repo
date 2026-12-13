@@ -1,11 +1,11 @@
 [package]
 name = "xdg-utils"
 version = "1.2.1"
-release = 1
+release = 2
 desc = "Command line tools that assist applications with desktop integration"
 license = "MIT"
 depends = []
-build_depends = ["xmlto", "docbook-xsl", "w3m"]
+build_depends = ["xmlto", "docbook-xsl", "w3m", "libxslt"]
 
 [source]
 git = "git+https://gitlab.freedesktop.org/xdg/xdg-utils.git#356c380ad6fecc9ce6bea1f6a77986ba67402c80"

@@ -1,7 +1,7 @@
 [package]
 name = "glib2"
 version = "2.82.5"
-release = 1
+release = 2
 desc = "Low level core library"
 license = "LGPL-2.1-or-later"
 depends = ["pcre2", "libffi", "zlib"]
@@ -36,6 +36,7 @@ steps = [
     "",
     "DESTDIR=\"$DESTDIR\" ninja -C build install",
     "install -Dm644 COPYING \"$DESTDIR/usr/share/licenses/glib2/COPYING\"",
+    'for ns in GLib GObject Gio; do test -s "$DESTDIR"/usr/lib*/girepository-1.0/"$ns-2.0.typelib" || exit 1; done',
 ]
 
 [install]

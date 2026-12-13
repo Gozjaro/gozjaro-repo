@@ -1,14 +1,14 @@
 [package]
 name = "libxcvt"
 version = "0.1.3"
-release = 1
+release = 2
 desc = "VESA CVT standard timing modeline library (libxcvt)"
 license = "MIT"
 depends = []
 build_depends = ["meson", "ninja"]
 
 [source]
-urls = [{ url = "http://127.0.0.1:8931/libxcvt-0.1.3.tar.gz", sha256 = "ef19ad2c7c60996ff8a54be2f8e9c56cce7b097117d5a6fae6e7d148f40eee0b" }]
+urls = [{ url = "https://www.x.org/releases/individual/lib/libxcvt-0.1.3.tar.xz", sha256 = "a929998a8767de7dfa36d6da4751cdbeef34ed630714f2f4a767b351f2442e01" }]
 patches = []
 
 [build]

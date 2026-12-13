@@ -1,11 +1,11 @@
 [package]
 name = "gtk-doc"
 version = "1.32"
-release = 1
+release = 2
 desc = "Toolkit for generating API references from source code comments"
 license = "GPL-3.0-or-later"
 depends = ["glibc", "perl"]
-build_depends = ["autoconf", "automake"]
+build_depends = ["autoconf", "automake", "libxslt", "docbook-xsl"]
 
 [source]
 git = "git+https://github.com/GNOME/gtk-doc.git#GTK_DOC_1_32"

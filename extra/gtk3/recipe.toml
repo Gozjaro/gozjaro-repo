@@ -1,10 +1,10 @@
 [package]
 name = "gtk3"
 version = "3.24.43"
-release = 1
+release = 2
 desc = "GTK+ 3: X11/wayland toolkit library"
 license = "LGPL-2.1-or-later"
-depends = ["glib2", "pango", "cairo", "gdk-pixbuf", "atk", "libx11", "libxext", "libxfixes", "libxi", "libxrandr", "libxinerama", "libxrender", "libxkbcommon", "libepoxy", "fribidi", "harfbuzz", "wayland"]
+depends = ["glib2", "pango", "cairo", "gdk-pixbuf2", "atk", "libx11", "libxext", "libxfixes", "libxi", "libxrandr", "libxinerama", "libxrender", "libxkbcommon", "libepoxy", "fribidi", "harfbuzz", "wayland"]
 build_depends = ["meson", "ninja", "glib2", "pkgconf", "gobject-introspection"]
 
 [source]

@@ -24,10 +24,10 @@ ncurses
 expat
 libffi
 gdbm
+perl
 openssl
 mpc
 mpfr
-perl
 python3
 jinja2
 markupsafe
@@ -70,7 +70,6 @@ git
 wget
 rsync
 inetutils
-gozpak
 vim
 dbus
 linux-headers

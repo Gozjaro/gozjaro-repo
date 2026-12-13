@@ -1,20 +1,24 @@
 [package]
 name = "fontenc"
 version = "1.1.10"
-release = 1
-desc = "X.Org font encoding (vendored .pc; official tarball 404 mid-archive-migration)"
+release = 2
+desc = "X.Org font encoding library"
 license = "MIT"
-depends = []
-build_depends = []
+depends = ["zlib"]
+build_depends = ["meson", "ninja", "xorgproto", "zlib", "pkgconf"]
+
 [source]
-urls = [{ url = "http://127.0.0.1:8931/fontenc-1.1.10.tar.gz", sha256 = "9ce2fc0e80f5aa29a0008b8c2d4ec2bba8c40e8d55452c1e5f97442ddd7817f5" }]
-patches = []
+urls = [{ url = "https://www.x.org/releases/individual/lib/libfontenc-1.1.10.tar.xz", sha256 = "daa186a49e3cc2b6fc585ca09971351e6f010f618abc6a164eda82e42e4aa4d6" }]
+
 [build]
 system = "raw"
 steps = [
-    "install -Dm644 \"./usr/share/pkgconfig/fontenc.pc\" \"$DESTDIR/usr/share/pkgconfig/fontenc.pc\"",
+    'meson setup build --prefix=/usr --libdir=lib --buildtype=release --wrap-mode=nofallback',
+    'DESTDIR="$DESTDIR" ninja -C build install',
+    'test -f "$DESTDIR/usr/lib/libfontenc.so"',
+    'test -s "$DESTDIR/usr/lib/pkgconfig/fontenc.pc"',
 ]
+
 [install]
 post = []
 files = "auto"
-backup = []
