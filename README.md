@@ -48,6 +48,17 @@ This runs `gozpak index-build` + `gozpak sign` and uploads the `.gpkg` files,
 `index.json` and `index.json.sig` to the GitHub release.
 `scripts/publish.sh` 完成 index-build + sign + 上传 release。
 
+### Restore a signed LAN snapshot / 恢复局域网镜像
+
+Use Python 3.11+ and a trusted `gozpak` on PATH (or set `GOZPAK`). Set `LIVE` to the served directory and `BASE` to the exact HTTP base URL in its signed index. Stop other writers during repair. The first command only audits. Put missing and mismatched files from the matching snapshot in `POOL`, then use a fresh `BACKUP` path outside the web root.
+
+```sh
+python3 scripts/mirror.py "$LIVE" "$BASE"
+python3 scripts/mirror.py "$LIVE" "$BASE" --pool "$POOL" --backup "$BACKUP"
+```
+
+脚本在独立缓存验签，检查每个包的大小和 SHA-256。全部替换文件通过校验后备份原文件，逐个原子替换，再复查整个索引。中断后可指定新备份目录重试。不会重签索引、切换版本或删除未收录的包。
+
 ## Build from source / 从源码构建
 
 Point `GOZPAK_PATH` at `base/` or `extra/` (whichever tree you are building),
