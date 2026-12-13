@@ -1,11 +1,11 @@
 [package]
 name = "gudev"
 version = "238"
-release = 1
+release = 2
 desc = "libgudev - udev monitoring for glib (colord dep; standalone GNOME project)"
 license = "LGPL-2.1-or-later"
-depends = ["glib", "libudev"]
-build_depends = []
+depends = ["glib2", "systemd"]
+build_depends = ["meson", "ninja", "glib2", "systemd"]
 
 [source]
 urls = [

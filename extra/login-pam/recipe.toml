@@ -1,0 +1,29 @@
+[package]
+name = "login-pam"
+version = "4.20.3"
+release = 1
+desc = "PAM-enabled Shadow console login for systemd getty"
+license = "BSD-3-Clause"
+depends = ["shadow", "pam>=1.7.3-2", "systemd-pam>=256.11-2", "libxcrypt"]
+build_depends = ["pam", "libxcrypt", "systemd"]
+
+[source]
+urls = [
+    { url = "https://github.com/shadow-maint/shadow/releases/download/$VERSION/shadow-$VERSION.tar.xz", sha256 = "623be9429f64fa2165bfc5957c6a642ec309c5cf23c0d53855c99f7591922297" },
+]
+patches = []
+
+[build]
+system = "raw"
+steps = [
+    './configure --prefix=/usr --sysconfdir=/etc --with-libpam --enable-logind --disable-static --without-libbsd --with-group-name-max-length=32',
+    'make -j8 -C lib',
+    'make -j8 -C src login',
+    'install -Dm755 src/login "$DESTDIR/usr/libexec/shadow/login"',
+    'readelf -d "$DESTDIR/usr/libexec/shadow/login" | grep -F "[libpam.so.0]"',
+    'install -Dm644 "$RECIPE_DIR/getty.conf" "$DESTDIR/usr/lib/systemd/system/getty@.service.d/50-login-pam.conf"',
+]
+
+[install]
+files = "auto"
+post = []
