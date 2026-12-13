@@ -1,0 +1,52 @@
+name: Recipe CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: recipe-ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Recipes and build scripts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check scripts and recipe syntax
+        run: |
+          for script in scripts/*.sh; do bash -n "$script"; done
+          python3 -m compileall -q scripts
+          python3 - <<'PY'
+          import pathlib, tomllib
+          for tree in ('base', 'extra', 'iso-extras'):
+              recipes = sorted(pathlib.Path(tree).glob('*/recipe.toml'))
+              if not recipes:
+                  raise SystemExit(f'{tree}: no recipes found')
+              for path in recipes:
+                  try:
+                      package = tomllib.loads(path.read_text())['package']
+                      if package['name'] != path.parent.name:
+                          raise ValueError('package name differs from directory')
+                  except (ValueError, KeyError) as error:
+                      raise SystemExit(f'{path}: {error}')
+              print(f'{tree}: {len(recipes)} recipes')
+          PY
+      - name: Check dependency providers
+        run: python3 scripts/check-dep-names.py
+      - name: Check login dependencies and ordering
+        run: python3 scripts/check-login-deps.py
+      - name: Test build failure handling and package staging
+        run: |
+          zstd --version
+          python3 scripts/test-chroot-build.py -v
