@@ -1,0 +1,24 @@
+[package]
+name = "python-mako"
+version = "1.4.3"
+release = 1
+desc = "Python template engine used by Mesa"
+license = "MIT"
+depends = ["python3", "markupsafe>=2.0"]
+build_depends = ["python3", "setuptools>=77", "wheel", "markupsafe"]
+
+[source]
+urls = [
+    { url = "https://files.pythonhosted.org/packages/5a/09/e07c4b5579a79f4b16f8d4f29f6c54514ac787c4ad506b8c4f28a0e6b0bf/mako-1.4.3.tar.gz", sha256 = "cd6537fe88d5fec315c55c2f8529bc4ce7a9a352ad7db3eeaa6a66e2dd4ec37a" },
+]
+
+[build]
+system = "raw"
+steps = [
+    'python3 -m pip install --no-index --no-build-isolation --no-deps --ignore-installed --prefix=/usr --root="$DESTDIR" .',
+    'test -f "$DESTDIR"/usr/lib/python*/site-packages/mako/template.py',
+]
+
+[install]
+files = "auto"
+post = []

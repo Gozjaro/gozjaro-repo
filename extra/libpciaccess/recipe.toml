@@ -1,14 +1,14 @@
 [package]
 name = "libpciaccess"
 version = "0.19"
-release = 1
+release = 2
 desc = "Generic access to the PCI bus and devices (libpciaccess)"
 license = "MIT"
 depends = ["zlib"]
 build_depends = ["meson", "ninja", "zlib"]
 
 [source]
-urls = [{ url = "http://127.0.0.1:8931/libpciaccess-0.19.tar.gz", sha256 = "a2b9a484d928750e44a8016d6d8bdac2cf9d3f690d7a94a9288279de0b607c98" }]
+urls = [{ url = "https://www.x.org/releases/individual/lib/libpciaccess-0.19.tar.xz", sha256 = "3c55aa86c82e54a4e3109786f0463530d53b36b6d1cfd14616454f985dd2aa43" }]
 patches = []
 
 [build]

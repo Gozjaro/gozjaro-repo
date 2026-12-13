@@ -1,11 +1,11 @@
 [package]
 name = "cairo"
 version = "1.18.2"
-release = 1
+release = 2
 desc = "2D graphics library with support for multiple output devices"
 license = "LGPL-2.1-or-later OR MPL-1.1"
 depends = ["freetype2", "fontconfig", "libpng", "pixman", "glib2"]
-build_depends = ["meson", "ninja", "freetype2", "fontconfig", "libpng", "pixman", "glib2"]
+build_depends = ["meson", "ninja", "freetype2", "fontconfig", "libpng", "pixman", "glib2-bootstrap", "libx11", "libxext", "libxrender", "libxcb"]
 
 [source]
 urls = [

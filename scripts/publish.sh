@@ -16,6 +16,12 @@ KEY="${3:-$HOME/.secrets/gozjaro-repo.key}"
 GH_REPO="Gozjaro/gozjaro-repo"
 GOZPAK="${GOZPAK:-gozpak}"
 
+for seed in "$REPO_DIR"/glib2-bootstrap-*.gpkg; do
+    if [ -e "$seed" ]; then
+        echo "error: build-only GLib package in release directory: $seed" >&2
+        exit 1
+    fi
+done
 command -v gh >/dev/null || { echo "error: 'gh' (GitHub CLI) required" >&2; exit 1; }
 command -v "$GOZPAK" >/dev/null || { echo "error: '$GOZPAK' not in PATH (set GOZPAK=...)" >&2; exit 1; }
 [ -f "$KEY" ] || { echo "error: signing key '$KEY' not found (packaging host only)" >&2; exit 1; }

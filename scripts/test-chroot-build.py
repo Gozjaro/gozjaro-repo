@@ -29,13 +29,34 @@ class LayerTest(unittest.TestCase):
         self.builder = self.root / 'tools/gozpak'
         self.builder.parent.mkdir()
 
-    def invoke(self, body):
+    def invoke(self, body, packages=('foo', 'foo')):
         self.builder.write_text('#!/bin/sh\nset -eu\necho "$2" >> calls\n' + body)
         self.builder.chmod(0o755)
         env = dict(os.environ, PATH=f'{self.builder.parent}:{os.environ["PATH"]}',
                    GOZPAK_PATH=str(self.recipe.parent), XDG_CACHE_HOME=str(self.root))
-        return subprocess.run([sys.executable, runner, 'foo', 'foo'], cwd=self.root,
+        return subprocess.run([sys.executable, runner, *packages], cwd=self.root,
                               env=env, capture_output=True, text=True)
+
+    def test_glib_bootstrap_then_final(self):
+        for name in ('glib2-bootstrap', 'glib2'):
+            directory = self.recipe.parent / name
+            directory.mkdir()
+            (directory / 'recipe.toml').write_text(self.meta.replace('foo', name))
+            result = self.invoke('cp recipes/"$2"/recipe.toml manifest.toml\n'
+                                 'echo "$2" > rootfs/ok\n'
+                                 'tar --zstd -cf gozpak/bin/"$2"-1-1.gpkg manifest.toml rootfs',
+                                 (name,))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual((self.layer / 'ok').read_text().strip(), name)
+        self.assertTrue((self.bin.parent / 'bootstrap/glib2-bootstrap-1-1.gpkg').is_file())
+        self.assertEqual(list(self.bin.iterdir()), [self.bin / 'glib2-1-1.gpkg'])
+
+    def test_publish_refuses_seed(self):
+        (self.bin / 'glib2-bootstrap-1-1.gpkg').touch()
+        result = subprocess.run(['sh', runner.with_name('publish.sh'), self.bin, 'test',
+                                 self.root / 'missing-key'], capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('build-only GLib', result.stderr)
 
     def test_stop(self):
         result = self.invoke('exit 17')

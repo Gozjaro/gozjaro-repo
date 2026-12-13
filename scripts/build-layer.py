@@ -62,6 +62,12 @@ def build(name):
         if not any(
                 p.is_symlink() or p.is_file() for p in root.rglob('*')):
             raise ValueError('empty payload')
+        # The first GLib pass shares files with the final one. Keep it out of
+        # the directory consumed by index-build and publish.sh.
+        if name == 'glib2-bootstrap':
+            staging = cache / 'gozpak/bootstrap'
+            staging.mkdir(exist_ok=True)
+            fresh[0].replace(staging / fresh[0].name)
         subprocess.run(['cp', '-a', '--', f'{root}/.', cache / 'installed'], check=True)
 
 

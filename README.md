@@ -74,6 +74,14 @@ The chroot requires Python 3.11+ for manifest verification. Builds stop at the f
 
 构建在首个错误处停止。使用独立的 `CACHE` 可排除旧包对构建的影响。运行 `python3 scripts/check-dep-names.py` 检查依赖提供者，运行 `python3 scripts/test-chroot-build.py` 测试产物检查。名称检查不验证版本、构建顺序或镜像库存。
 
+### Batch order / 批量构建顺序
+
+Read `order/base.txt` followed by `order/extra.txt`. These are phases, not recipe search paths. `base` wins when both trees define a name. The initial gozpak executable comes from the LFS tree or `GOZPAK_GPKG`. Rebuild it after Rust in the second phase. Run `bash scripts/chroot-build.sh "$pkg"` separately for each entry so the overlay sees the preceding package.
+
+`glib2-bootstrap` supplies GLib to Cairo and gobject-introspection. Its archive goes to `$CACHE/gozpak/bootstrap/` for build use only. Ship the final `glib2` with introspection enabled. Run `python3 scripts/check-build-order.py` to check declared build dependency names, missing prerequisites and duplicate entries. This check does not validate versions, runtime dependencies or source availability.
+
+依次读取两份清单，每包单独启动一次 chroot。重名配方优先使用 `base`。首轮 GLib 只用于构建，发布时使用带 typelib 的最终包。CI 校验已排入批次的构建依赖顺序，未排入批次的独立包仅统计数量。
+
 ## Recipe format / recipe 格式
 
 Single-file `recipe.toml` per package (spec v1.2), one directory per package:
