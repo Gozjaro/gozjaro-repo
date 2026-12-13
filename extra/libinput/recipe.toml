@@ -1,15 +1,15 @@
 [package]
 name = "libinput"
 version = "1.31.3"
-release = 1
+release = 2
 desc = "libinput - next generation input library (meson)"
 license = "MIT"
-depends = []
-build_depends = ["systemd"]
+depends = ["systemd", "mtdev", "libevdev", "gtk4", "cairo", "glib2", "wayland", "libx11"]
+build_depends = ["meson", "ninja", "systemd", "mtdev", "libevdev", "gtk4", "cairo", "glib2", "wayland", "wayland-protocols", "libx11"]
 
 [source]
 urls = [
-    { url = "http://127.0.0.1:8932/libinput.tar.gz", sha256 = "315e932da299c6a76568520b1e47b046c53fa3500bb13a13d612e050a1c227af" },
+    { url = "https://gitlab.freedesktop.org/libinput/libinput/-/archive/1.31.3/libinput-1.31.3.tar.gz", sha256 = "b6749bf6f1890f6631c0a70a027c35fec9d2e096a39f720548896e41474a9854" },
 ]
 patches = []
 

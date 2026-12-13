@@ -44,8 +44,10 @@ jobs:
           PY
       - name: Check dependency providers
         run: python3 scripts/check-dep-names.py
-      - name: Check batch build prerequisites and duplicate entries
-        run: python3 scripts/check-build-order.py
+      - name: Check batch prerequisites, sources and duplicate entries
+        run: |
+          python3 scripts/check-build-order.py
+          python3 scripts/test-build-order.py
       - name: Check login dependencies and ordering
         run: python3 scripts/check-login-deps.py
       - name: Test build failure handling and package staging
