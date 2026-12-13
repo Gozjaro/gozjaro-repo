@@ -1,10 +1,10 @@
 [package]
 name = "colord"
 version = "1.4.8"
-release = 1
+release = 2
 desc = "colord - system color management daemon + libcolord (mutter dep)"
 license = "GPL-2.0-or-later"
-depends = ["glib", "lcms2", "sqlite", "gusb", "gudev", "polkit"]
+depends = ["glib2", "lcms2", "sqlite", "gusb", "gudev", "polkit"]
 build_depends = []
 
 [source]

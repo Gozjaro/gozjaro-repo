@@ -1,11 +1,11 @@
 [package]
 name = "pam"
 version = "1.7.3"
-release = 2
+release = 3
 desc = "Pluggable Authentication Modules"
 license = "GPL-3.0-or-later"
-depends = ["glibc"]
-build_depends = ["meson", "ninja", "libnsl", "openssl"]
+depends = ["glibc", "libxcrypt"]
+build_depends = ["meson", "ninja", "libxcrypt", "openssl"]
 
 [source]
 urls = [

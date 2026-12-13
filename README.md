@@ -70,6 +70,10 @@ sudo ./scripts/chroot-build.sh --keep <pkg> # preserve upper layer / 保留上�
 Optional / 可选：`LFS`, `GOZPAK_REPOS`, `WORK` (默认 `/var/tmp/gozjaro-chroot`), `CACHE` (默认 `/var/cache/gozjaro`), `GOZPAK_GPKG`.
 Sources / 源码缓存：`$CACHE/gozpak/sources`; packages / 成品包：`$CACHE/gozpak/bin`; gozpak downloads automatically if needed / 按需自动下载 gozpak。
 
+The chroot requires Python 3.11+ for manifest verification. Builds stop at the first error. A regular package must produce one fresh matching archive with a non-empty rootfs. Metadata-only recipes may omit rootfs. Use a dedicated `CACHE` directory to test without previously staged packages. The base LFS tree remains visible.
+
+构建在首个错误处停止。使用独立的 `CACHE` 可排除旧包对构建的影响。运行 `python3 scripts/check-dep-names.py` 检查依赖提供者，运行 `python3 scripts/test-chroot-build.py` 测试产物检查。名称检查不验证版本、构建顺序或镜像库存。
+
 ## Recipe format / recipe 格式
 
 Single-file `recipe.toml` per package (spec v1.2), one directory per package:

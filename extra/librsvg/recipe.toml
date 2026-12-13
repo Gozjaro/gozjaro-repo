@@ -1,11 +1,11 @@
 [package]
 name = "librsvg"
 version = "2.59.2"
-release = 1
+release = 2
 desc = "SVG rendering library (rsvg) based on cairo/pango/gdk-pixbuf (meson)"
 license = "LGPL-2.1-or-later"
 depends = ["cairo", "pango", "gdk-pixbuf", "glib2"]
-build_depends = ["cairo", "pango", "gdk-pixbuf", "glib2", "libxml2", "meson", "ninja", "pkgconf", "rust", "cargo"]
+build_depends = ["cairo", "pango", "gdk-pixbuf", "glib2", "libxml2", "meson", "ninja", "pkgconf", "rust"]
 
 [source]
 urls = [

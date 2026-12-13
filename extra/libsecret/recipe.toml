@@ -1,10 +1,10 @@
 [package]
 name = "libsecret"
 version = "0.21.8"
-release = 1
+release = 2
 desc = "Secrets and credentials storage library"
 license = "LGPL-2.1-or-later"
-depends = ["glib", "dbus"]
+depends = ["glib2", "dbus"]
 build_depends = []
 
 [source]

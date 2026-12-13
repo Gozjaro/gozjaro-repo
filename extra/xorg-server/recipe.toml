@@ -1,11 +1,11 @@
 [package]
 name = "xorg-server"
 version = "21.1.14"
-release = 1
+release = 2
 desc = "Xorg X server"
 license = "MIT"
 depends = ["libx11", "libxext", "libxfixes", "libxi", "libxrender", "libxrandr", "pixman", "mesa", "libdrm", "libinput"]
-build_depends = ["nettle", "libpciaccess", "libxcvt", "meson", "ninja", "xorgproto", "libxcb", "mesa", "libdrm", "libxi", "libxrender", "libxrandr", "pixman", "libinput", "libxfont2", "fontsproto", "xproto", "xtrans", "zlib"]
+build_depends = ["nettle", "libpciaccess", "libxcvt", "meson", "ninja", "xorgproto", "libxcb", "mesa", "libdrm", "libxi", "libxrender", "libxrandr", "pixman", "libinput", "libxfont2", "fontsproto", "xtrans", "zlib"]
 
 [source]
 urls = [

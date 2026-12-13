@@ -1,10 +1,10 @@
 [package]
 name = "libei"
 version = "1.6.0"
-release = 1
+release = 2
 desc = "libei/libeis/liboeffis - Wayland input-emulation (mutter dep)"
 license = "MIT"
-depends = ["glib", "libevdev"]
+depends = ["glib2", "libevdev"]
 build_depends = []
 
 [source]

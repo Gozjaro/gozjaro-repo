@@ -1,11 +1,11 @@
 [package]
 name = "accountsservice"
 version = "26.27.3"
-release = 1
+release = 2
 desc = "D-Bus interface to manage user accounts (libaccountsservice)"
 license = "MIT"
 depends = ["glib2", "polkit"]
-build_depends = ["meson", "ninja", "glib2", "gobject-introspection", "gdbus", "polkit"]
+build_depends = ["meson", "ninja", "glib2", "gobject-introspection", "polkit"]
 
 [source]
 urls = [
