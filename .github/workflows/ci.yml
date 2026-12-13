@@ -50,6 +50,8 @@ jobs:
           python3 scripts/test-build-order.py
       - name: Check login dependencies and ordering
         run: python3 scripts/check-login-deps.py
+      - name: Test signed mirror repair
+        run: python3 scripts/test-mirror.py
       - name: Test build failure handling and package staging
         run: |
           zstd --version
