@@ -1,7 +1,7 @@
 [package]
 name = "pam"
 version = "1.7.3"
-release = 1
+release = 2
 desc = "Pluggable Authentication Modules"
 license = "GPL-3.0-or-later"
 depends = ["glibc"]
@@ -20,9 +20,10 @@ steps = [
     "ninja -C build",
     "",
     "DESTDIR=$DESTDIR ninja -C build install",
+    'install -Dm644 -t "$DESTDIR/etc/pam.d" "$RECIPE_DIR"/policies/*',
 ]
 
 [install]
 post = []
 files = "auto"
-backup = []
+backup = ["etc/pam.d/other", "etc/pam.d/system-account", "etc/pam.d/system-password", "etc/pam.d/system-session", "etc/pam.d/system-auth", "etc/pam.d/login"]

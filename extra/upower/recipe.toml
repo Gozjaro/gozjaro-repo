@@ -1,10 +1,10 @@
 [package]
 name = "upower"
 version = "1.90.6"
-release = 1
+release = 5
 desc = "Abstraction for enumerating power devices, listening to device events and querying history and statistics"
 license = "GPL-2.0-or-later"
-depends = ["dbus", "glib2", "polkit", "libusb"]
+depends = ["dbus", "glib2", "polkit", "libusb", "gudev>=238-2"]
 build_depends = ["meson", "ninja", "gobject-introspection"]
 
 [source]
@@ -16,6 +16,7 @@ patches = []
 [build]
 system = "raw"
 steps = [
+    "sed -i '/charge_control_start_threshold/s/,ATTR/, ATTR/;s/!=\"\" /!=\"\", /' rules/60-upower-battery.rules",
     "# converted from gozjaro-pkgs PKGBUILD upower (build + package)",
     "# source top dir \"upower-v1.90.6\" is stripped by the builder — paths below are flat",
     "",
@@ -26,7 +27,7 @@ steps = [
     "-Dgtk-doc=false \\",
     "-Dman=false \\",
     "-Dintrospection=enabled \\",
-    "-Didevice=disabled \\",
+    "-Didevice=disabled --wrap-mode=nofallback",
     "ninja -C build",
     "",
     "",

@@ -113,6 +113,7 @@ libxi
 libxmu
 libxrandr
 libxcursor
+gudev
 upower
 fcft
 pango
@@ -194,6 +195,8 @@ gozjaro-wallpapers
 gozjaro-logo
 gozjaro-installer
 pam
+systemd-pam
+login-pam
 libsecret
 libproxy
 libgtop

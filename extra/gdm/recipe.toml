@@ -1,11 +1,11 @@
 [package]
 name = "gdm"
 version = "47.0"
-release = 1
+release = 2
 desc = "GNOME Display Manager"
 license = "MIT"
-depends = ["glib2", "gtk4", "cairo", "pango", "systemd", "polkit", "pam", "gnome-desktop", "libpam", "accountsservice"]
-build_depends = ["meson", "ninja", "gobject-introspection", "gtk4", "libpam", "accountsservice"]
+depends = ["glib2", "gtk4", "cairo", "pango", "systemd", "polkit", "pam>=1.7.3-2", "gnome-desktop", "systemd-pam>=256.11-2", "accountsservice"]
+build_depends = ["meson", "ninja", "gobject-introspection", "gtk4", "pam", "accountsservice"]
 
 [source]
 urls = [
@@ -18,7 +18,7 @@ system = "raw"
 steps = [
     "rm -rf docs; mkdir docs; : > docs/meson.build",
     "sed -i -e \"s/\\*bool/*out/g\" -e \"s/bool != NULL/out != NULL/g\" common/gdm-settings-utils.h common/gdm-settings-utils.c",
-    "meson setup build . --prefix=/usr --sysconfdir=/etc --buildtype=release -Ddefault-pam-config=autodetect -Ddistro=none -Dxdmcp=disabled -Dc_args=-std=gnu11",
+    "meson setup build . --prefix=/usr --sysconfdir=/etc --buildtype=release -Ddefault-pam-config=lfs -Ddistro=none -Dxdmcp=disabled -Dc_args=-std=gnu11",
     "ninja -C build",
     "",
     "",
