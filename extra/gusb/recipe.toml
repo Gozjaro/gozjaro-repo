@@ -1,10 +1,10 @@
 [package]
 name = "gusb"
 version = "0.4.9"
-release = 1
+release = 2
 desc = "libgusb - USB hotplug discovery via libusb (colord dep)"
 license = "MIT"
-depends = ["glib", "libusb", "json-glib"]
+depends = ["glib2", "libusb", "json-glib"]
 build_depends = []
 
 [source]

@@ -1,11 +1,11 @@
 [package]
 name = "xcb-util-wm"
 version = "0.4.2"
-release = 1
+release = 2
 desc = "xcb-util-wm (ICCCM + EWMH) - provides xcb-icccm + xcb-ewmh"
 license = "MIT"
 depends = []
-build_depends = ["xcb"]
+build_depends = ["libxcb"]
 [source]
 urls = [
     { url = "http://127.0.0.1:8932/xcb-util-wm.tar.gz", sha256 = "dcecaaa535802fd57c84cceeff50c64efe7f2326bf752e16d2b77945649c8cd7" },

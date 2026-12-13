@@ -1,11 +1,11 @@
 [package]
 name = "gdk-pixbuf"
 version = "2.42.0"
-release = 1
+release = 2
 desc = "GDK image loading and scaling library"
 license = "LGPL"
 depends = ["glib2"]
-build_depends = ["meson", "ninja", "glib2", "gobject-introspection", "libpng", "jpeg", "libtiff"]
+build_depends = ["meson", "ninja", "glib2", "gobject-introspection", "libpng", "libjpeg", "libtiff"]
 
 [source]
 urls = [

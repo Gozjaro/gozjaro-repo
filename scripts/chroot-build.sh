@@ -134,36 +134,14 @@ fi
 # Pass the host's repo list through, so repo-build can fetch binary deps.
 [[ -z "${GOZPAK_REPOS:-}" ]] || extra_env+=(GOZPAK_REPOS="$GOZPAK_REPOS")
 if $shell; then
-    command_args=(--login)
+    command_args=(/bin/bash --login)
 else
-    # Build, then extract the fresh .gpkg into the persistent layer so later
-    # packages (next chroot session) see its headers/libs/.pc files.
-    # 'gozpak install' is unusable here (it requires a synced remote repo);
-    # extracting the payload is what install would do, and it reuses the same
-    # rootfs/-strip bootstrap logic as the gozpak unpack above. A failed
-    # build skips the extraction and moves to the next package.
-    command_args=(-ec "$(cat <<'EOF'
-for pkg; do
-    if gozpak repo-build "$pkg"; then
-        gpkg=$(ls -1t /var/cache/gozjaro/gozpak/bin/"$pkg"-*.gpkg 2>/dev/null | head -1)
-        if [[ -n $gpkg ]]; then
-            tmpx=$(mktemp -d)
-            tar --zstd -xf "$gpkg" -C "$tmpx"
-            if [[ -d "$tmpx/rootfs" ]]; then
-                cp -a -- "$tmpx/rootfs/." /var/cache/gozjaro/installed/
-            else
-                cp -a -- "$tmpx/." /var/cache/gozjaro/installed/
-            fi
-            rm -rf -- "$tmpx"
-        fi
-    fi
-done
-EOF
-)" chroot-build "${packages[@]}")
+    command_args=(/usr/bin/python3 /gozjaro-repo/scripts/build-layer.py "${packages[@]}")
 fi
 chroot "$merged" /usr/bin/env -i HOME=/root TERM="${TERM:-dumb}" \
     PATH="$build_path" MAKEFLAGS="-j$(nproc)" XDG_CACHE_HOME=/var/cache/gozjaro \
+    GI_TYPELIB_PATH=/usr/lib64/girepository-1.0:/usr/lib/girepository-1.0 \
     PKG_CONFIG_PATH=/usr/lib64/pkgconfig:/usr/lib/pkgconfig:/usr/share/pkgconfig \
     GOZPAK_PATH=/gozjaro-repo/base:/gozjaro-repo/extra "${extra_env[@]}" \
-    /bin/bash "${command_args[@]}"
-echo "Built packages: $CACHE/gozpak/bin"
+    "${command_args[@]}"
+if ! $shell; then echo "Built packages: $CACHE/gozpak/bin"; fi
