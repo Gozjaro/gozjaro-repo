@@ -1,7 +1,7 @@
 [package]
 name = "wayland-protocols"
 version = "1.50"
-release = 1
+release = 2
 desc = "Wayland protocols that add functionality not available in the core protocol"
 license = "MIT"
 depends = ["wayland"]
@@ -9,7 +9,7 @@ build_depends = ["meson", "ninja", "wayland"]
 
 [source]
 urls = [
-    { url = "http://127.0.0.1:8932/wayland-protocols-1.50.tar.gz", sha256 = "6f22507bc57409f7676a84270d9f8004057ca11ac9db05febf79e7b5bcebc532" },
+    { url = "https://gitlab.freedesktop.org/wayland/wayland-protocols/-/releases/1.50/downloads/wayland-protocols-1.50.tar.xz", sha256 = "4460c20cfcf68b994a5ee206ed15fc19ad312f16c96075186e83b0e3f4aa48a5" },
 ]
 patches = []
 

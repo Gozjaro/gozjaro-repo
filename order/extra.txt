@@ -51,7 +51,6 @@ libgcrypt
 libksba
 wpa-supplicant
 freetype2
-libinput
 docbook-xml
 docbook-xsl
 libgc
@@ -133,9 +132,11 @@ swaylock
 libepoxy
 qt6-base
 libva
-wlroots
 libxtst
 at-spi2-core
+gtk4
+libinput
+wlroots
 libpciaccess
 libxcvt
 fontenc
@@ -146,7 +147,6 @@ xwayland
 foot
 librsvg
 gst-plugins-base
-gtk4
 waybar
 mako
 qt6-wayland
@@ -219,6 +219,7 @@ gnome-terminal
 gvfs
 gcr
 gssdp
+libical
 evolution-data-server
 hicolor-icon-theme
 adwaita-icon-theme

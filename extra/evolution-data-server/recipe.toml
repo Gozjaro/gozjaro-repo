@@ -1,11 +1,11 @@
 [package]
 name = "evolution-data-server"
 version = "3.54.3"
-release = 1
+release = 2
 desc = "Evolution Data Server (contacts/calendar storage daemon)"
 license = "LGPL-2.1-or-later"
 depends = ["glib2", "gnutls", "libical", "libsecret", "libxml2", "sqlite"]
-build_depends = ["glib2", "gobject-introspection"]
+build_depends = ["glib2", "gobject-introspection", "libical"]
 
 [source]
 urls = [
