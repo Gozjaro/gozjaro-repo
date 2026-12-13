@@ -4,8 +4,8 @@ version = "24.1.6"
 release = 1
 desc = "Xorg server for running X11 applications under Wayland"
 license = "MIT"
-depends = ["libx11", "libxext", "libdrm", "wayland", "pixman", "mesa", "libxfixes", "libxrandr"]
-build_depends = ["meson", "ninja", "wayland-protocols", "xorgproto", "libxkbcommon"]
+depends = ["libx11", "libxext", "libdrm", "wayland", "pixman", "mesa", "libxfixes", "libxrandr", "libxshmfence"]
+build_depends = ["meson", "ninja", "wayland-protocols", "xorgproto", "libxkbcommon", "libxshmfence"]
 
 [source]
 urls = [
